@@ -57,7 +57,7 @@ html[data-cor=escuro] .nvcard.c-tem .over,html[data-cor=escuro] .nvcard.c-tem h2
 html[data-cor=escuro] .tsem .num,html[data-cor=escuro] .nvcard .num{color:rgba(28,26,23,.12)}
 html[data-cor=escuro] .nvcard.c-ava .num{color:rgba(244,238,230,.12)}
 html[data-cor=escuro] .nvcard.c-tem .ic{background:var(--tinta);color:var(--lima)}
-html[data-cor=escuro] .tag.pend,html[data-cor=escuro] .al .av,html[data-cor=escuro] .prog i{background:var(--lima);color:var(--tinta)}
+html[data-cor=escuro] .tag.pend,html[data-cor=escuro] .al .av,html[data-cor=escuro] .nvck .av,html[data-cor=escuro] .prog i{background:var(--lima);color:var(--tinta)}
 html[data-cor=escuro] .nvtodo .dt{background:var(--lima)}
 html[data-cor=escuro] .nvtodo .dt.tinta{background:var(--creme)}
 html[data-cor=escuro] .nvtodo .dt.lima{outline-color:var(--creme)}
@@ -131,6 +131,7 @@ h1,h2,h3{font-family:var(--tit);font-weight:800;text-transform:uppercase;line-he
 .alunos{display:grid;gap:10px}
 .al{display:flex;align-items:center;gap:14px;background:var(--cartao);border:1px solid var(--borda);border-radius:22px;padding:14px 16px;cursor:pointer;text-align:left;width:100%}
 .al .av{width:46px;height:46px;border-radius:50%;background:var(--saibro);color:var(--creme);display:grid;place-items:center;font:800 20px var(--tit);flex:none}
+.nvck .av{width:46px;height:46px;border-radius:50%;background:var(--saibro);color:var(--creme);display:grid;place-items:center;font:800 20px var(--tit);flex:none}
 .al .info{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0;flex:1}
 .al .nm{font-weight:700;font-size:16px;line-height:1.25}
 .al .sub{font-size:13px;line-height:1.35;color:var(--texto3)}
@@ -696,7 +697,7 @@ textarea.inp{min-height:110px;resize:vertical;line-height:1.5}
 .nvcic{display:grid;gap:8px}
 .nvcic button{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;text-align:left;background:var(--cartao);border:1px solid var(--borda);border-radius:18px;padding:10px 14px;cursor:pointer;font:inherit;color:inherit;min-height:56px}
 .nvcic button b{font:800 24px/1 var(--tit);color:var(--acento)}
-.nvcic button span{font-weight:600;font-size:15px;line-height:1.3}
+.nvcic button > span{font-weight:600;font-size:15px;line-height:1.3}
 .nvcic button small{font-size:12px;color:var(--texto3);font-weight:600;white-space:nowrap}
 .nvcic button[aria-current=true]{background:var(--saibro);border-color:var(--saibro);color:var(--creme)}
 .nvcic button[aria-current=true] b{color:var(--lima)}
@@ -725,6 +726,33 @@ textarea.inp{min-height:110px;resize:vertical;line-height:1.5}
 .nvgeral small{display:block;font-size:13px;color:var(--forte)}
 .nvmat{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 2px}
 .nvmat span{font-size:11px;font-weight:700;background:var(--cartao2);color:var(--texto2);border-radius:999px;padding:2px 8px}
+.nvseg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--cartao2);border-radius:999px;padding:4px;margin:0 0 16px}
+.nvseg button{border:0;background:none;border-radius:999px;min-height:44px;font:700 15px var(--txt);color:var(--texto2);cursor:pointer}
+.nvseg button[aria-pressed=true]{background:var(--escuro);color:var(--creme)}
+html[data-cor=escuro] .nvseg button[aria-pressed=true]{background:var(--creme);color:var(--tinta)}
+.nvck{display:flex;align-items:center;gap:12px;background:var(--cartao);border:1.5px solid var(--borda);border-radius:18px;padding:10px 14px;cursor:pointer;min-height:60px}
+.nvck input{width:22px;height:22px;accent-color:var(--escuro);flex:none;margin:0}
+html[data-cor=escuro] .nvck input{accent-color:var(--lima)}
+.nvck:has(input:checked){border-color:var(--escuro)}
+html[data-cor=escuro] .nvck:has(input:checked){border-color:var(--lima)}
+.nvck .nm{font-weight:700;font-size:15px;display:block}
+.nvck small{display:block;font-size:12px;color:var(--texto3)}
+.nvaj{background:var(--cartao2);border-radius:16px;padding:12px 14px;margin-bottom:14px}
+.nvaj b.t{display:block;font:700 13px var(--tit);text-transform:uppercase;letter-spacing:.12em;color:var(--acento);margin-bottom:6px}
+.nvaj p{margin:0 0 6px;font-size:14px;line-height:1.45;color:var(--texto2)}
+.nvaj p:last-child{margin:0}
+.nvaj p b{color:var(--texto)}
+.nvgr{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.nvgr .small{width:100%;margin:0}
+.nvgr button{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--borda);background:var(--cartao);color:var(--texto);border-radius:999px;min-height:40px;padding:0 14px;font:600 14px var(--txt);cursor:pointer}
+.nvgr button b{font-weight:800;color:var(--acento)}
+.nvcic button .tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.nvcic button .tx span{font-weight:600;font-size:15px;line-height:1.3}
+.nvcic button .tx em{font-style:normal;font-size:12.5px;line-height:1.35;color:var(--texto3)}
+.nvcic button .tx em.gl{color:var(--texto2);font-weight:600}
+.nvcic button[aria-current=true] .tx em{color:var(--creme);opacity:.92}
+html[data-cor=escuro] .nvcic button[aria-current=true]{background:var(--lima);border-color:var(--lima);color:var(--tinta)}
+html[data-cor=escuro] .nvcic button[aria-current=true] b,html[data-cor=escuro] .nvcic button[aria-current=true] small,html[data-cor=escuro] .nvcic button[aria-current=true] .tx em{color:var(--tinta)}
 .msgtx{width:100%;min-height:46vh;border-radius:14px;border:1.5px solid var(--borda);background:var(--cartao);padding:12px 14px;font:14px/1.5 var(--txt);resize:vertical;margin:0 0 12px}
 .modal .box.msg{max-height:94vh;overflow:auto}
 .modal .acoes{display:grid;gap:8px}
@@ -951,7 +979,7 @@ const REAV = {
 };
 
 /* ---------- Armazenamento (modo demonstração) ---------- */
-const KEY = 'ps-prof-demo-v5';
+const KEY = 'ps-prof-demo-v6';
 let mem = null;
 const load = () => { try { const j = localStorage.getItem(KEY); if (j) return JSON.parse(j); } catch (e) {} return mem; };
 const save = d => { mem = d; try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {
@@ -973,8 +1001,9 @@ const semente = () => ({ alunos: [ { id:'ex1', nome:'Mariana Costa', idade:34, w
   exemploAluno('ex2', 'Rafael Lima', 41, 'Condomínio', '15/09/2026', '5ª', '5ª', 'Iniciante', N1),
   exemploAluno('ex3', 'Beatriz Alves', 13, 'Fama Tennis', '25/11/2026', '6ª', '', 'Principiante', { 'Forehand':3,'Backhand':2,'Saque':2,'Devolução':2,'Voleio':2,'Smash':1,'Lob e passada':2,'Movimentação':4,'Consistência':2,'Efeitos':1,'Tática':2 }),
   exemploAluno('ex4', 'Carlos Mendes', 52, 'Fama Tennis', '20/10/2026', '3ª', '3ª', 'Intermediário', { 'Forehand':7,'Backhand':6,'Saque':6,'Devolução':6,'Voleio':7,'Smash':5,'Lob e passada':6,'Movimentação':5,'Consistência':7,'Efeitos':6,'Tática':7 })
-] });
+], grupos: [ { id:'gr1', nome:'Mariana e Rafael', alunos:['ex1', 'ex2'], criadoEm:'20/11/2026', treinos: [] } ] });
 let db = load() || semente();
+if (!db.grupos) db.grupos = [];
 const ultima = al => al.aulas[al.aulas.length - 1];
 const classeDe = au => au && au.diag && au.diag.classe ? (au.diag.classe.confirmada || '') : '';
 const subiuEm = au => { const c = au && au.diag && au.diag.classe; return !!(c && c.confirmada && c.anterior && idxC(c.confirmada) > idxC(c.anterior)); };
@@ -1044,14 +1073,14 @@ async function entrar() {
   const err = $('#lerr'); if (err) err.textContent = '';
   try {
     if (DEMO) { CONTA = CONFIG.CONTA_DEMO; }
-    else { const r = await api('entrar'); CONTA = r.email; db = { alunos: r.alunos || [], ciclo: r.ciclo || null }; }
+    else { const r = await api('entrar'); CONTA = r.email; db = { alunos: r.alunos || [], ciclo: r.ciclo || null, grupos: r.grupos || [] }; }
     carregarBanco();
     go('home');
   } catch (e) { TOKEN = ''; if (err) err.textContent = e.message; }
 }
 
 /* ---------- Estado ---------- */
-const S = { view:'login', step:0, av:null, alunoId:null, base:null, qsel:null, csel:null, salvandoTema:0, montando:null, treinoErro:'', origem:'', busca:'', filtro:'todos' };
+const S = { view:'login', step:0, av:null, alunoId:null, base:null, qsel:null, csel:null, salvandoTema:0, montando:null, treinoErro:'', origem:'', busca:'', filtro:'todos', aba:'alunos', grupoId:null, ge:null, grupoAviso:'', salvandoGrupo:false };
 const novoAv = () => ({ nome:'', idade:'', whatsapp:'', local:'', objetivo:'', tempo:'', experiencia:'', classeAtual:'', mao:'', backhand:'', empunhadura:'', nivel:'',
   golpes: Object.fromEntries(GOLPES.map(g => [g, { nota:0, obs:'' }])), raquete:'', peso:'', grip:'', corda:'', semRaquete:false,
   fortes:'', melhorar:'', gerais:'', internas:'', quadros:[], consent:false, consentResp:false });
@@ -1068,13 +1097,13 @@ const app = $('#app');
 function go(view) { S.view = view; render(); window.scrollTo(0, 0); }
 function render() {
   const v = S.view;
-  const telas = { login: vLogin, home: vHome, avaliar: vAvaliar, tema: vTema, alunos: vAlunos, form: vForm, gerando: vGerando, aluno: vAluno };
-  app.innerHTML = (telas[v] || vAluno)() + (['home', 'avaliar', 'tema', 'alunos', 'aluno'].includes(v) ? navBar() : '');
+  const telas = { login: vLogin, home: vHome, avaliar: vAvaliar, tema: vTema, alunos: vAlunos, form: vForm, gerando: vGerando, aluno: vAluno, grupo: vGrupo, grupoEdit: vGrupoEdit };
+  app.innerHTML = (telas[v] || vAluno)() + (['home', 'avaliar', 'tema', 'alunos', 'aluno', 'grupo'].includes(v) ? navBar() : '');
   bind();
   if (v === 'login' && !DEMO) montarBotaoGoogle();
 }
 const ABAS = [['home', 'Início', 'casa'], ['avaliar', 'Avaliar', 'ficha'], ['tema', 'Tema', 'tema'], ['alunos', 'Alunos', 'alunos']];
-const navBar = () => { const atual = S.view === 'aluno' ? 'alunos' : S.view;
+const navBar = () => { const atual = S.view === 'aluno' || S.view === 'grupo' ? 'alunos' : S.view;
   return `<nav class="nvbar" aria-label="Menu principal"><div class="in">${ABAS.map(([v, r, i]) => `<button type="button" data-go="${v}" ${atual === v ? 'aria-current="page"' : ''}>${ICON[i]}${r}</button>`).join('')}</div></nav>`; };
 /* ---------- Tema claro e escuro ----------
    Na primeira vez segue o celular (modo escuro do sistema). O botão de sol/lua
@@ -1089,12 +1118,14 @@ function aplicarCor() {
 }
 aplicarCor();
 if (mqEscuro && mqEscuro.addEventListener) mqEscuro.addEventListener('change', () => { if (!corSalva()) aplicarCor(); });
-const NOME_TELA = { home: 'Início', alunos: 'Alunos', tema: 'Tema', avaliar: 'Avaliar' };
+const NOME_TELA = { home: 'Início', alunos: 'Alunos', tema: 'Tema', avaliar: 'Avaliar', grupo: 'Grupo' };
 function voltaDe() {
   const v = S.view;
   if (v === 'avaliar' || v === 'tema' || v === 'alunos') return { go: 'home', rot: 'Início' };
   if (v === 'aluno') { const d = S.voltarPara && NOME_TELA[S.voltarPara] ? S.voltarPara : 'alunos'; return { go: d, rot: NOME_TELA[d] }; }
   if (v === 'form') return { a: 'voltar', rot: S.step ? 'Voltar' : 'Cancelar' };
+  if (v === 'grupo') return S.grupoVolta === 'tema' ? { go: 'tema', rot: 'Tema' } : { a: 'ir-grupos', rot: 'Grupos' };
+  if (v === 'grupoEdit') return { a: 'cancelar-grupo', rot: 'Cancelar' };
   return null;
 }
 const topo = () => { const b = voltaDe();
@@ -1124,7 +1155,7 @@ const saudacao = () => { const h = new Date().getHours(); return h < 12 ? 'Bom d
 /* Início: menu com as três áreas e o que pede atenção */
 function vHome() {
   const al = db.alunos, n = temaDaSemana(db.ciclo), t = n ? temaInfo(n) : null;
-  const cls = al.filter(pendClasse), reav = al.filter(a => !pendClasse(a) && pendReav(a)), semTreino = n ? al.filter(a => !treinoAtual(a)).length : 0;
+  const cls = al.filter(pendClasse), reav = al.filter(a => !pendClasse(a) && pendReav(a)), semTreino = n ? al.filter(a => !treinoAtual(a)).length + (db.grupos || []).filter(g => !treinoGrupoAtual(g)).length : 0;
   const todo = [
     ...cls.map(a => `<button type="button" data-id="${esc(a.id)}"><i class="dt"></i><span>Confirmar a classe de <b>${esc(a.nome)}</b></span><span class="go">${ICON.go}</span></button>`),
     ...reav.map(a => `<button type="button" data-reav="${esc(a.id)}"><i class="dt tinta"></i><span><b>${esc(a.nome)}</b>: última avaliação ${haQuanto(ultima(a).data)}. Hora de reavaliar.</span><span class="go">${ICON.go}</span></button>`),
@@ -1141,7 +1172,7 @@ function vHome() {
       <h2 style="margin-top:6px">${n ? esc(t.titulo) : 'Escolha o tema'}</h2>
       ${n && t.pergunta ? `<p class="pq">${esc(t.pergunta)}</p>` : `<p>O ciclo de 6 temas avança sozinho toda segunda-feira.</p>`}</button>
     <button type="button" class="nvcard c-alu" data-go="alunos"><span class="ic">${ICON.alunos}</span><span class="go">${ICON.go}</span>
-      <h2>Alunos</h2><p>${al.length} ${al.length === 1 ? 'aluno' : 'alunos'}: ficha, evolução, treino da semana e histórico.</p>
+      <h2>Alunos</h2><p>${al.length} ${al.length === 1 ? 'aluno' : 'alunos'}${(db.grupos || []).length ? ` e ${db.grupos.length} ${db.grupos.length === 1 ? 'grupo' : 'grupos'}` : ''}: ficha, evolução, treino da semana e histórico.</p>
       ${cls.length || reav.length ? `<span class="st">${cls.length ? `<span class="tag pend">${cls.length} para confirmar classe</span>` : ''}${reav.length ? `<span class="tag ok">${reav.length} para reavaliar</span>` : ''}</span>` : ''}</button>
   </div>
   ${todo.length ? `<div class="nvsec" style="margin-top:0"><h2>Para fazer</h2></div><div class="nvtodo">${todo.join('')}</div>` : ''}
@@ -1166,25 +1197,33 @@ function vAvaliar() {
 }
 
 /* Tema da semana */
+/* golpes treinados no tema: os mais frequentes nos exercícios do banco */
+const GOLPES_DE_JOGO = ['Forehand', 'Backhand', 'Saque', 'Devolução', 'Voleio', 'Smash', 'Lob e passada'];
+function golpesDoTema(t) {
+  const c = {};
+  Object.values(t.niveis || {}).forEach(nv => (nv.exercicios || []).forEach(e => (e.golpes || []).forEach(g => { if (GOLPES_DE_JOGO.includes(g)) c[g] = (c[g] || 0) + 1; })));
+  return Object.keys(c).sort((a, b) => c[b] - c[a] || GOLPES_DE_JOGO.indexOf(a) - GOLPES_DE_JOGO.indexOf(b)).slice(0, 4);
+}
 function vTema() {
   const n = temaDaSemana(db.ciclo), sem = semanaAtual();
   const ciclo = [1, 2, 3, 4, 5, 6].sort((a, b) => n ? ((a - n + 6) % 6) - ((b - n + 6) % 6) : a - b).map(k => { const desloc = n ? ((k - n + 6) % 6) : null; const ini = n ? iso(new Date(diaUTC(sem) + desloc * 7 * DIA_MS + 12 * 36e5)) : '';
-    return `<button type="button" data-tema="${k}" ${k === n ? 'aria-current="true"' : ''} ${S.salvandoTema ? 'disabled' : ''}><b>${dois(k)}</b><span>${esc(temaInfo(k).titulo)}${S.salvandoTema === k ? ' · salvando…' : ''}</span><small>${n ? (k === n ? 'Esta semana' : periodoSemana(ini)) : 'Escolher'}</small></button>`; }).join('');
+    const ti = temaInfo(k), gol = golpesDoTema(ti);
+    return `<button type="button" data-tema="${k}" ${k === n ? 'aria-current="true"' : ''} ${S.salvandoTema ? 'disabled' : ''}><b>${dois(k)}</b><span class="tx"><span>${esc(ti.titulo)}${S.salvandoTema === k ? ' · salvando…' : ''}</span>${ti.subtitulo ? `<em>Foco: ${esc(ti.subtitulo)}</em>` : ''}${gol.length ? `<em class="gl">Golpes: ${esc(gol.join(', '))}</em>` : ''}</span><small>${n ? (k === n ? 'Esta semana' : periodoSemana(ini)) : 'Escolher'}</small></button>`; }).join('');
   if (!n) return `${topo()}<main class="wrap nvpad">${demoBar()}
     <div class="nvhead"><h1>Tema da semana</h1><p>Escolha o tema desta semana. Depois o ciclo avança sozinho toda segunda-feira e volta ao tema 1 depois do 6.</p></div>
     <div class="nvcic">${ciclo}</div></main>`;
-  const t = temaInfo(n), feitos = db.alunos.filter(treinoAtual).length;
+  const t = temaInfo(n), feitos = db.alunos.filter(treinoAtual).length, gs = db.grupos || [], gFeitos = gs.filter(treinoGrupoAtual).length;
   const pil = Object.entries(t.pilares || {}), niv = Object.entries(t.niveis || {});
   return `${topo()}<main class="wrap nvpad">${demoBar()}
   <section class="tsem"><span class="num" aria-hidden="true">${dois(n)}</span><span class="over">Tema da semana · ${periodoSemana()}</span>
     <h2>${esc(t.titulo)}</h2>${t.subtitulo ? `<p class="sb">${esc(t.subtitulo)}</p>` : ''}${t.pergunta ? `<p class="pq">${esc(t.pergunta)}</p>` : ''}</section>
-  ${(() => { const env = enviadas(); return `<div class="nvsec" style="margin-top:0"><h2>Mensagem da semana</h2><span class="small" style="white-space:nowrap">${db.alunos.filter(a => env.includes(a.id)).length} de ${db.alunos.length} enviadas</span></div>
+  ${(() => { const env = enviadas(); return `<div class="nvsec" style="margin-top:0"><h2>Mensagem da semana</h2><span class="small" style="white-space:nowrap">${db.alunos.filter(a => env.includes(a.id)).length + gs.filter(g => env.includes('g:' + g.id)).length} de ${db.alunos.length + gs.length} enviadas</span></div>
   <button type="button" class="nvgeral" data-msg="geral"><span class="ic">${ICON.zap}</span><span><b>Mensagem geral</b><small>Para grupo, lista de transmissão ou status</small></span></button>
-  <div class="nvmsg">${db.alunos.map(a => `<div class="ln"><span class="info"><span class="nm">${esc(a.nome)}</span><span class="sub">${env.includes(a.id) ? 'Enviada esta semana' : treinoAtual(a) ? 'Com os exercícios do treino' : 'Só com o tema (treino não montado)'}</span></span><button type="button" class="btn ${env.includes(a.id) ? 'b-ghost' : 'b-ink'}" data-msg="${esc(a.id)}">${env.includes(a.id) ? 'Ver' : 'Enviar'}</button></div>`).join('') || '<p class="empty">Nenhum aluno ainda.</p>'}</div>`; })()}
-  <div class="nvsec"><h2>Treinos da semana</h2><span class="small" style="white-space:nowrap">${feitos} de ${db.alunos.length} montados</span></div>
-  <div class="alunos">${db.alunos.map(a => { const tr = treinoAtual(a);
+  <div class="nvmsg">${gs.map(g => { const k = 'g:' + g.id; return `<div class="ln"><span class="info"><span class="nm">${esc(g.nome)}</span><span class="sub">${tipoDe(g)} · ${env.includes(k) ? 'Enviada esta semana' : treinoGrupoAtual(g) ? 'Com os exercícios do treino' : 'Só com o tema (treino não montado)'}</span></span><button type="button" class="btn ${env.includes(k) ? 'b-ghost' : 'b-ink'}" data-msg-grupo="${esc(g.id)}">${env.includes(k) ? 'Ver' : 'Enviar'}</button></div>`; }).join('')}${db.alunos.map(a => `<div class="ln"><span class="info"><span class="nm">${esc(a.nome)}</span><span class="sub">${env.includes(a.id) ? 'Enviada esta semana' : treinoAtual(a) ? 'Com os exercícios do treino' : 'Só com o tema (treino não montado)'}</span></span><button type="button" class="btn ${env.includes(a.id) ? 'b-ghost' : 'b-ink'}" data-msg="${esc(a.id)}">${env.includes(a.id) ? 'Ver' : 'Enviar'}</button></div>`).join('') || '<p class="empty">Nenhum aluno ainda.</p>'}</div>`; })()}
+  <div class="nvsec"><h2>Treinos da semana</h2><span class="small" style="white-space:nowrap">${feitos + gFeitos} de ${db.alunos.length + gs.length} montados</span></div>
+  <div class="alunos">${gs.map(g => { const tr = treinoGrupoAtual(g);
+    return `<button class="al" data-grupo="${esc(g.id)}"><span class="av">${tipoDe(g) === 'Dupla' ? 'D' : 'G'}</span><span class="info"><span class="nm">${esc(g.nome)}</span><span class="sub">${tr ? esc(tr.exercicios.map(e => e.nome).slice(0, 2).join(', ')) + (tr.exercicios.length > 2 ? '…' : '') : `${tipoDe(g)} · treino ainda não montado`}</span>${tr ? '<span class="tag ok">Montado</span>' : '<span class="tag">Montar</span>'}</span><span class="go">${ICON.go}</span></button>`; }).join('')}${db.alunos.map(a => { const tr = treinoAtual(a);
     return `<button class="al" data-id="${esc(a.id)}"><span class="av">${esc(classeAtual(a) || a.nome.trim().charAt(0).toUpperCase())}</span><span class="info"><span class="nm">${esc(a.nome)}</span><span class="sub">${tr ? esc(tr.exercicios.map(e => e.nome).slice(0, 2).join(', ')) + (tr.exercicios.length > 2 ? '…' : '') : 'Treino ainda não montado'}</span>${tr ? '<span class="tag ok">Montado</span>' : '<span class="tag">Montar</span>'}</span><span class="go">${ICON.go}</span></button>`; }).join('') || '<p class="empty">Nenhum aluno ainda.</p>'}</div>
-  ${t.preparacao ? `<div class="nvsec"><h2>Preparação da semana</h2></div><div class="nvprep">${[['aquecimento', 'Aquecimento', 'Antes da aula'], ['alongamento', 'Alongamento', 'Depois do treino ou em casa'], ['forca', 'Força', '2 a 3 vezes na semana, em casa']].map(([k, tt, q]) => (t.preparacao[k] || []).length ? `<section><h3>${tt}</h3><p class="qd">${q}</p><ol>${t.preparacao[k].map(i => `<li><b>${esc(i.nome)}</b><span>${esc(i.como)}</span><em>${esc(i.dose)}</em></li>`).join('')}</ol></section>` : '').join('')}</div>${BANCO && BANCO.avisoPreparacao ? `<p class="nvst">${esc(BANCO.avisoPreparacao)}</p>` : ''}` : ''}
   ${pil.length ? `<div class="nvsec"><h2>O que entra na semana</h2></div><div class="nvpil">${pil.map(([k, v]) => `<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('')}</div>` : ''}
   ${niv.length ? `<div class="nvsec"><h2>Em cada nível</h2></div><div class="nvniv">${niv.map(([k, v]) => `<div><span class="tag">${esc(k)}</span><p>${esc(v.objetivo || '')}</p></div>`).join('')}</div>` : ''}
   ${t.nota ? `<p class="note" style="margin-top:12px">${esc(t.nota)}</p>` : ''}
@@ -1201,11 +1240,11 @@ const MSG_KEY = () => 'ps-msg-' + semanaAtual();
 const enviadas = () => { try { return JSON.parse(localStorage.getItem(MSG_KEY()) || '[]'); } catch (e) { return []; } };
 const marcarEnviada = id => { try { const l = enviadas(); if (!l.includes(id)) { l.push(id); localStorage.setItem(MSG_KEY(), JSON.stringify(l)); } } catch (e) {} };
 const listaE = l => l.length <= 1 ? (l[0] || '') : l.slice(0, -1).join(', ') + ' e ' + l[l.length - 1];
-function textoMensagem(al) {
+function textoMensagem(al, g) {
   const n = temaDaSemana(db.ciclo); if (!n) return '';
-  const t = temaInfo(n), tr = al ? treinoAtual(al) : null, prep = t.preparacao || {};
-  const geral = !al, e = (emoji) => geral ? emoji + ' ' : '';   /* emojis só na mensagem geral */
-  const nome = al ? String(al.nome).trim().split(/\s+/)[0] : '';
+  const t = temaInfo(n), tr = al ? treinoAtual(al) : g ? treinoGrupoAtual(g) : null, prep = t.preparacao || {};
+  const geral = !al && !g, e = (emoji) => geral ? emoji + ' ' : '';   /* emojis só na mensagem geral */
+  const nome = al ? String(al.nome).trim().split(/\s+/)[0] : g ? nomesDe(g) : '';
   const treinar = tr ? tr.exercicios.slice(0, 3).map(x => x.nome.charAt(0).toLowerCase() + x.nome.slice(1))
     : (t.pilares && t.pilares['Técnica'] ? [t.pilares['Técnica'].replace(/\.$/, '').replace(/^./, c => c.toLowerCase())] : []);
   const plano = tr && tr.faseTitulo && !tr.alemDoPlano ? `, e conversa com o que estamos trabalhando no seu plano: ${tr.faseTitulo.toLowerCase()}` : '';
@@ -1215,7 +1254,7 @@ function textoMensagem(al) {
     t.pergunta ? `${e('🤔')}${t.pergunta}` : '',
     '',
     treinar.length ? `${e('🎯')}Vamos treinar: ${listaE(treinar)}.` : '',
-    t.momento ? `${e('💡')}Isso faz diferença no seu jogo ${t.momento}${plano}.` : '',
+    t.momento ? `${e('💡')}Isso faz diferença no ${g ? 'jogo de vocês' : 'seu jogo'} ${t.momento}${g ? '' : plano}.` : '',
     '',
     `${e('💪')}*Prepare-se!*` +
     bloco('🧘', 'Alongamento', 'depois do treino ou em casa', prep.alongamento) +
@@ -1227,27 +1266,164 @@ function textoMensagem(al) {
     'Paulo Santana'
   ].filter((x, i, a) => x !== '' || (a[i - 1] !== '' && i > 0)).join('\n').replace(/\n{3,}/g, '\n\n').trim();
 }
-function abrirMensagem(alunoId) {
+function abrirMensagem(alunoId, grupoId) {
   const al = alunoId ? db.alunos.find(x => x.id === alunoId) : null, m = $('#modal');
+  const g = grupoId ? (db.grupos || []).find(x => x.id === grupoId) : null, chave = g ? 'g:' + g.id : al ? al.id : '';
   const num = al && al.whatsapp ? String(al.whatsapp).replace(/\D/g, '') : '';
   const fone = num ? (num.length <= 11 ? '55' + num : num) : '';
+  const linkZap = txt => fone ? `https://wa.me/${fone}?text=${encodeURIComponent(txt)}` : `https://wa.me/?text=${encodeURIComponent(txt)}`;
   m.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-label="Mensagem da semana"><div class="box msg">
-    <h2>${al ? `Mensagem para ${primeiroNome(al.nome)}` : 'Mensagem da semana'}</h2>
-    <p class="small" style="margin:0 0 10px">${al ? (treinoAtual(al) ? 'Com os exercícios do treino da semana dele.' : 'O treino da semana ainda não foi montado: a mensagem usa o tema. Monte o treino para incluir os exercícios.') : 'Sem nome nem treino: para grupos, lista de transmissão ou status.'} Você pode editar o texto antes de enviar.</p>
-    <textarea class="msgtx" id="msgtx" aria-label="Texto da mensagem">${esc(textoMensagem(al))}</textarea>
+    <h2>${al ? `Mensagem para ${primeiroNome(al.nome)}` : g ? `Mensagem para ${esc(g.nome)}` : 'Mensagem da semana'}</h2>
+    <p class="small" style="margin:0 0 10px">${al ? (treinoAtual(al) ? 'Com os exercícios do treino da semana dele.' : 'O treino da semana ainda não foi montado: a mensagem usa o tema. Monte o treino para incluir os exercícios.') : g ? (treinoGrupoAtual(g) ? `Com os exercícios do treino ${tipoDe(g) === 'Dupla' ? 'da dupla' : 'do grupo'}.` : `O treino ${tipoDe(g) === 'Dupla' ? 'da dupla' : 'do grupo'} ainda não foi montado: a mensagem usa o tema.`) : 'Sem nome nem treino: para grupos, lista de transmissão ou status.'} Você pode editar o texto antes de enviar.</p>
+    <textarea class="msgtx" id="msgtx" aria-label="Texto da mensagem">${esc(textoMensagem(al, g))}</textarea>
     <div class="acoes">
-      ${fone && !DEMO ? `<a class="btn b-lima b-full" id="mzap" href="https://wa.me/${fone}?text=${encodeURIComponent(textoMensagem(al))}" target="_blank" rel="noopener">${ICON.zap} Abrir no WhatsApp de ${primeiroNome(al.nome)}</a>` : ''}
+      ${(fone || g) && !DEMO ? `<a class="btn b-lima b-full" id="mzap" href="${linkZap(textoMensagem(al, g))}" target="_blank" rel="noopener">${ICON.zap} ${fone ? `Abrir no WhatsApp de ${primeiroNome(al.nome)}` : 'Abrir no WhatsApp e escolher a conversa'}</a>` : ''}
       ${al && !fone ? '<p class="small" style="margin:0">Sem WhatsApp cadastrado: copie e cole na conversa.</p>' : ''}
-      ${al && fone && DEMO ? '<p class="small" style="margin:0">Na versão real, este botão abre a conversa com o aluno no WhatsApp, com o texto pronto.</p>' : ''}
+      ${(al && fone || g) && DEMO ? `<p class="small" style="margin:0">Na versão real, este botão abre o WhatsApp com o texto pronto${g ? ', para escolher a conversa do grupo' : ''}.</p>` : ''}
       <button class="btn b-ink b-full" id="mcopiar">Copiar o texto</button>
       <p class="small" id="mmsg" style="margin:0;min-height:18px"></p>
       <button class="btn b-ghost b-full" id="mfechar">Fechar</button></div></div></div>`;
   const tx = $('#msgtx'), zap = $('#mzap');
-  tx.oninput = () => { if (zap) zap.href = `https://wa.me/${fone}?text=${encodeURIComponent(tx.value)}`; };
-  if (zap) zap.onclick = () => { if (al) marcarEnviada(al.id); };
-  $('#mcopiar').onclick = async () => { try { await navigator.clipboard.writeText(tx.value); $('#mmsg').textContent = 'Texto copiado. Agora é só colar no WhatsApp.'; if (al) marcarEnviada(al.id); }
+  tx.oninput = () => { if (zap) zap.href = linkZap(tx.value); };
+  if (zap) zap.onclick = () => { if (chave) marcarEnviada(chave); };
+  $('#mcopiar').onclick = async () => { try { await navigator.clipboard.writeText(tx.value); $('#mmsg').textContent = 'Texto copiado. Agora é só colar no WhatsApp.'; if (chave) marcarEnviada(chave); }
     catch (e) { tx.focus(); tx.select(); $('#mmsg').textContent = 'Selecionei o texto: use Copiar do teclado.'; } };
-  $('#mfechar').onclick = () => { m.innerHTML = ''; if (S.view === 'tema') { const y = window.scrollY; render(); window.scrollTo(0, y); } };
+  $('#mfechar').onclick = () => { m.innerHTML = ''; if (S.view === 'tema' || S.view === 'grupo') { const y = window.scrollY; render(); window.scrollTo(0, y); } };
+}
+
+/* ---------- Grupos e duplas ----------
+   Alunos que fazem aula juntos. Com 2 alunos é dupla; com 3 ou mais, grupo.
+   As avaliações continuam individuais; o grupo tem o próprio treino da semana. */
+const membrosDe = g => (g.alunos || []).map(id => db.alunos.find(a => a.id === id)).filter(Boolean);
+const tipoDe = g => membrosDe(g).length === 2 ? 'Dupla' : 'Grupo';
+const nomesDe = g => listaE(membrosDe(g).map(a => String(a.nome).trim().split(/\s+/)[0]));
+const gruposDoAluno = al => (db.grupos || []).filter(g => (g.alunos || []).includes(al.id));
+const treinoGrupoAtual = g => { const n = temaDaSemana(db.ciclo), sem = semanaAtual(); return n ? (g.treinos || []).find(x => x.semana === sem && +x.tema === n && !x.desatualizado) : null; };
+function listaGrupos() {
+  const gs = (db.grupos || []).slice().sort((a, b) => String(a.nome).localeCompare(String(b.nome), 'pt-BR'));
+  return `<button type="button" class="nvnovo" data-a="novo-grupo"><span class="ic">${ICON.mais}</span><span><b>Novo grupo</b><small>Escolha os alunos que treinam juntos. Com 2, vira dupla; com 3 ou mais, grupo.</small></span></button>
+  <div class="alunos">${gs.map(g => { const t = tipoDe(g), m = membrosDe(g), tr = treinoGrupoAtual(g);
+    return `<button class="al" data-grupo="${esc(g.id)}"><span class="av">${t === 'Dupla' ? 'D' : 'G'}</span><span class="info"><span class="nm">${esc(g.nome)}</span><span class="sub">${esc(m.map(a => a.nome).join(', '))}</span>${temaDaSemana(db.ciclo) ? `<span class="sub">${tr ? 'Treino da semana montado' : 'Sem treino da semana'}</span>` : ''}<span class="tag ok">${t} · ${m.length} alunos</span></span><span class="go">${ICON.go}</span></button>`; }).join('') || '<p class="empty">Nenhum grupo ainda. Toque em "Novo grupo" para juntar os alunos que fazem aula juntos.</p>'}</div>`;
+}
+function vGrupoEdit() {
+  const ge = S.ge, q = (ge.busca || '').trim().toLowerCase();
+  const lista = db.alunos.slice().sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+  const n = ge.alunos.length;
+  return `${topo()}<main class="wrap" style="padding-bottom:calc(120px + env(safe-area-inset-bottom))">${demoBar()}
+  <div class="nvhead"><h1>${ge.id ? 'Editar grupo' : 'Novo grupo'}</h1><p>Escolha os alunos que fazem aula juntos. As avaliações continuam individuais.</p></div>
+  <label class="lbl" for="g-nome">Nome (opcional)</label>
+  <input class="inp" id="g-nome" type="text" maxlength="80" value="${esc(ge.nome || '')}" placeholder="Ex.: Turma de sábado, 9h" autocomplete="off">
+  <p class="small" style="margin:6px 0 18px">Se deixar em branco, o nome fica com os primeiros nomes dos alunos.</p>
+  <div class="nvsec" style="margin-top:0"><h2>Alunos</h2><span class="small" id="g-cont" style="white-space:nowrap">${n} ${n === 1 ? 'selecionado' : 'selecionados'}</span></div>
+  <input class="search" id="buscaG" type="search" placeholder="Buscar aluno" aria-label="Buscar aluno" autocomplete="off" value="${esc(ge.busca || '')}">
+  <div class="alunos" id="listaG" style="gap:8px">${lista.map(a => `<label class="nvck" data-nome="${esc(a.nome.toLowerCase())}" ${q && !a.nome.toLowerCase().includes(q) ? 'hidden' : ''}><input type="checkbox" data-gal="${esc(a.id)}" ${ge.alunos.includes(a.id) ? 'checked' : ''}><span class="av" aria-hidden="true">${esc(classeAtual(a) || a.nome.trim().charAt(0).toUpperCase())}</span><span><span class="nm">${esc(a.nome)}</span><small>${classeAtual(a) ? esc(classeAtual(a)) + ' classe' : 'Classe a confirmar'}</small></span></label>`).join('') || '<p class="empty">Nenhum aluno ainda.</p>'}</div>
+  <p class="er" id="g-erro" role="alert" style="color:var(--acento);font-weight:600">${esc(ge.erro || '')}</p>
+  </main>
+  <div class="foot"><div class="in"><button class="btn b-ghost" data-a="cancelar-grupo">Cancelar</button><button class="btn b-ink" data-a="salvar-grupo" ${S.salvandoGrupo ? 'disabled' : ''}>${S.salvandoGrupo ? 'Salvando…' : 'Salvar'}</button></div></div>`;
+}
+function vGrupo() {
+  const g = (db.grupos || []).find(x => x.id === S.grupoId);
+  if (!g) { S.view = 'alunos'; S.aba = 'grupos'; return vAlunos(); }
+  const t = tipoDe(g), m = membrosDe(g);
+  return `${topo()}<main class="wrap nvpad">${demoBar()}
+  <section class="dhead"><span class="over">${t} · ${m.length} alunos</span><h1>${esc(g.nome)}</h1><p>${esc(m.map(a => a.nome).join(', '))}</p></section>
+  ${S.grupoAviso ? `<div class="reav" role="status">${S.grupoAviso}</div>` : ''}
+  ${treinoCardGrupo(g)}
+  <div class="nvsec" style="margin-top:6px"><h2>Alunos</h2><span class="small">Avaliações individuais</span></div>
+  <div class="alunos">${m.map(a => { const c = classeAtual(a);
+    return `<button class="al" data-id="${esc(a.id)}"><span class="av">${esc(c || a.nome.trim().charAt(0).toUpperCase())}</span><span class="info"><span class="nm">${esc(a.nome)}</span><span class="sub">Última avaliação em ${esc(ultima(a).data)}</span>${pendClasse(a) ? '<span class="tag pend">Confirmar classe</span>' : `<span class="tag ok">${esc(c)} classe</span>`}</span><span class="go">${ICON.go}</span></button>`; }).join('')}</div>
+  <div class="acts" style="margin-top:18px">
+    <button class="btn b-ink b-full" data-a="editar-grupo">Editar ${t === 'Dupla' ? 'a dupla' : 'o grupo'}</button>
+    <button class="btn b-ghost b-full" data-a="excluir-grupo">Excluir ${t === 'Dupla' ? 'a dupla' : 'o grupo'}</button>
+  </div>
+  </main>`;
+}
+function treinoCardGrupo(g) {
+  const n = temaDaSemana(db.ciclo), t0 = tipoDe(g), artigo = t0 === 'Dupla' ? 'da dupla' : 'do grupo';
+  const cab = `<div class="trh"><span class="over">Treino ${artigo}</span><span>${periodoSemana()}</span></div>`;
+  if (!n) return `<section class="trn">${cab}<h2>Sem tema definido</h2><p class="txt">Escolha o tema desta semana. O treino ${artigo} parte do tema e do nível e do plano de cada aluno.</p>
+    <button class="btn b-ghost b-full" data-go="tema">Escolher o tema</button></section>`;
+  const t = temaInfo(n), tr = treinoGrupoAtual(g), ocupado = S.montando === g.id;
+  const velho = (g.treinos || []).find(x => x.semana === semanaAtual() && +x.tema === n && x.desatualizado);
+  const titulo = `<h2><small>Tema ${dois(n)}</small>${esc(t.titulo)}</h2>`;
+  const btn = (a, rot, cls) => `<button class="btn ${cls} b-full" data-a="${a}" ${S.montando ? 'disabled' : ''}>${ocupado ? `<span class="spin" aria-hidden="true"></span>Montando o treino…` : rot}</button>${ocupado ? '<p class="txt" style="margin:8px 0 0;text-align:center">Leva uns 30 segundos.</p>' : ''}`;
+  const erro = S.treinoErro && !ocupado ? `<p class="er" role="alert">${esc(S.treinoErro)}</p>` : '';
+  const antigos = (g.treinos || []).filter(x => x !== tr).slice().reverse();
+  const hist = antigos.length ? `<details class="ant"><summary>Semanas anteriores (${antigos.length})</summary>${antigos.map(x => `<p><b>${esc(periodoSemana(x.semana))} · ${esc(x.temaTitulo || temaInfo(x.tema).titulo)}:</b> ${esc(x.exercicios.map(e => e.nome).join(', '))}</p>`).join('')}</details>` : '';
+  if (!tr) return `<section class="trn">${cab}${titulo}
+    <p class="txt">${velho ? `Os alunos ${artigo} mudaram depois do último treino. Monte de novo para esta formação.` : `Monte o treino ${artigo} para esta semana: exercícios do banco do tema para fazer juntos, com um ajuste para cada aluno, conforme o nível e o plano dele.`}</p>
+    ${btn('treino-grupo', `Montar treino ${artigo}`, 'b-ink')}${erro}${hist}</section>`;
+  return `<section class="trn">${cab}${titulo}
+    <div class="ctx">${tr.nivel ? `<span class="tag">Base ${esc(tr.nivel)}</span>` : ''}<span class="tag">${esc(tr.tipo || t0)}</span>${tr.semIA && !DEMO ? '<span class="tag">Montado pelo banco</span>' : ''}</div>
+    <p class="foco">${esc(tr.foco)}</p>
+    <ol class="trx">${tr.exercicios.map((e, i) => { const mat = materiaisDe(e.idBanco); return `<li><span class="n">${i + 1}</span><div><h3>${esc(e.nome)}</h3>${mat.length ? `<div class="nvmat">${mat.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}<p>${esc(e.como)}</p>${e.dose ? `<p class="ds">${esc(e.dose)}</p>` : ''}${e.porque ? `<p class="pq">${esc(e.porque)}</p>` : ''}</div></li>`; }).join('')}</ol>
+    ${(tr.ajustes || []).length ? `<div class="nvaj"><b class="t">Ajustes por aluno</b>${tr.ajustes.map(a => `<p><b>${esc(a.nome)}:</b> ${esc(a.ajuste)}</p>`).join('')}</div>` : ''}
+    ${tr.atencao ? `<div class="atn"><b>De olho</b>${esc(tr.atencao)}</div>` : ''}
+    <button class="btn b-lima b-full" data-msg-grupo="${esc(g.id)}" style="margin-bottom:8px">${ICON.zap} Mensagem da semana para ${t0 === 'Dupla' ? 'a dupla' : 'o grupo'}</button>
+    ${btn('retreino-grupo', 'Montar de novo', 'b-ghost')}${erro}${hist}</section>`;
+}
+function treinoGrupoDemo(g, n, semana) {
+  const m = membrosDe(g), t = temaInfo(n);
+  const niveis = m.map(a => nivelBanco((ultima(a).diag.classe || {}).nivel || ultima(a).diag.aluno.nivel || 'Iniciante'));
+  const nivel = ['Iniciante', 'Intermediário', 'Avançado'].sort((a, b) => niveis.filter(x => x === b).length - niveis.filter(x => x === a).length)[0];
+  const ex = ((t.niveis || {})[nivel] || { exercicios: [] }).exercicios.slice(0, 3);
+  return { semana, tema: n, temaTitulo: t.titulo, nivel, tipo: tipoDe(g), alunos: m.map(a => a.id), geradoEm: hoje(),
+    foco: `Exemplo da demonstração: os três primeiros exercícios do banco do tema, no nível ${nivel.toLowerCase()}. Na versão real, o Claude escolhe exercícios para fazer juntos e adapta para cada aluno.`,
+    exercicios: ex.map(e => ({ idBanco: e.id, nome: e.nome, como: e.como, dose: e.dose, porque: '' })),
+    ajustes: m.map(a => ({ nome: String(a.nome).trim().split(/\s+/)[0], ajuste: `Na versão real, aqui vem como adaptar os exercícios ao nível e ao plano de ${String(a.nome).trim().split(/\s+/)[0]}.` })),
+    atencao: '' };
+}
+async function montarTreinoGrupo(refazer) {
+  const g = (db.grupos || []).find(x => x.id === S.grupoId); if (!g || S.montando) return;
+  const y = window.scrollY, semana = semanaAtual(), n = temaDaSemana(db.ciclo);
+  S.montando = g.id; S.treinoErro = ''; S.grupoAviso = ''; render(); window.scrollTo(0, y);
+  try {
+    if (DEMO) {
+      await carregarBanco(); await new Promise(r => setTimeout(r, 700));
+      g.treinos = (g.treinos || []).filter(x => x.semana !== semana).concat([treinoGrupoDemo(g, n, semana)]).slice(-12); save(db);
+    } else {
+      const r = await api('treinoGrupo', { grupoId: g.id, semana, refazer: !!refazer });
+      const i = db.grupos.findIndex(x => x.id === r.grupo.id); if (i >= 0) db.grupos[i] = r.grupo;
+      if (r.aviso) S.treinoErro = r.aviso;
+    }
+  } catch (e) { S.treinoErro = e.message; }
+  S.montando = null;
+  if (S.view === 'grupo') { render(); window.scrollTo(0, y); }
+}
+async function salvarGrupo() {
+  const ge = S.ge; if (S.salvandoGrupo) return;
+  ge.nome = ($('#g-nome') || {}).value || '';
+  if (ge.alunos.length < 2) { ge.erro = 'Escolha pelo menos 2 alunos: 2 formam uma dupla e 3 ou mais, um grupo.'; const e = $('#g-erro'); if (e) e.textContent = ge.erro; return; }
+  S.salvandoGrupo = true; render();
+  try {
+    let g;
+    if (DEMO) {
+      const nome = ge.nome.trim() || listaE(ge.alunos.map(id => String((db.alunos.find(a => a.id === id) || {}).nome || '').trim().split(/\s+/)[0]));
+      g = ge.id ? db.grupos.find(x => x.id === ge.id) : null;
+      if (!g) { g = { id: 'g' + Date.now().toString(36), criadoEm: hoje(), treinos: [] }; db.grupos.push(g); }
+      const mudou = (g.alunos || []).slice().sort().join() !== ge.alunos.slice().sort().join();
+      g.nome = nome; g.alunos = ge.alunos.slice();
+      if (mudou) g.treinos = (g.treinos || []).map(t => Object.assign({}, t, { desatualizado: true }));
+      save(db);
+    } else {
+      const r = await api('salvarGrupo', { id: ge.id || '', nome: ge.nome, alunos: ge.alunos });
+      db.grupos = r.grupos; g = r.grupo;
+    }
+    const t = tipoDe(g);
+    S.grupoAviso = `Salvo como <b>${t === 'Dupla' ? 'dupla' : 'grupo'}</b>: ${membrosDe(g).length} alunos.`;
+    S.grupoId = g.id; S.ge = null; S.salvandoGrupo = false; S.grupoVolta = 'grupos'; go('grupo');
+  } catch (e) { S.salvandoGrupo = false; ge.erro = e.message; render(); }
+}
+async function excluirGrupo() {
+  const g = (db.grupos || []).find(x => x.id === S.grupoId); if (!g) return;
+  const t = tipoDe(g);
+  confirmar(`Excluir ${t === 'Dupla' ? 'a dupla' : 'o grupo'}?`, `"${g.nome}" e os treinos ${t === 'Dupla' ? 'da dupla' : 'do grupo'} saem da lista. Os alunos e as avaliações de cada um continuam salvos.`, 'Excluir', async () => {
+    try {
+      if (DEMO) { db.grupos = db.grupos.filter(x => x.id !== g.id); save(db); }
+      else { const r = await api('excluirGrupo', { id: g.id }); db.grupos = r.grupos; }
+      S.grupoId = null; S.aba = 'grupos'; go('alunos');
+    } catch (e) { modal('Não deu para excluir', e.message); }
+  });
 }
 
 /* Gestão de alunos */
@@ -1255,8 +1431,13 @@ const FILTROS = [['todos', 'Todos', () => true], ['classe', 'Confirmar classe', 
 function vAlunos() {
   const f = FILTROS.find(x => x[0] === S.filtro) || FILTROS[0];
   const lista = db.alunos.slice().sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR')).filter(f[2]);
+  const abas = `<div class="nvseg" role="group" aria-label="Alunos ou grupos"><button type="button" data-aba="alunos" aria-pressed="${S.aba !== 'grupos'}">Alunos · ${db.alunos.length}</button><button type="button" data-aba="grupos" aria-pressed="${S.aba === 'grupos'}">Grupos · ${(db.grupos || []).length}</button></div>`;
+  if (S.aba === 'grupos') return `${topo()}<main class="wrap nvpad">${demoBar()}
+  <div class="nvhead"><h1>Alunos</h1><p>Grupos e duplas de alunos que fazem aula juntos. O treino da semana é montado para o grupo; as avaliações continuam individuais.</p></div>
+  ${abas}${listaGrupos()}</main>`;
   return `${topo()}<main class="wrap nvpad">${demoBar()}
   <div class="nvhead"><h1>Alunos</h1><p>${db.alunos.length} ${db.alunos.length === 1 ? 'aluno' : 'alunos'}. Toque em um aluno para ver a ficha, a evolução e o treino da semana.</p></div>
+  ${abas}
   <input class="search" id="busca" type="search" placeholder="Buscar aluno" aria-label="Buscar aluno" autocomplete="off">
   <div class="nvfil" role="group" aria-label="Filtrar alunos">${FILTROS.map(([k, r, fn]) => { const c = db.alunos.filter(fn).length; return k === 'treino' && !temaDaSemana(db.ciclo) ? '' : `<button type="button" class="chip" data-filtro="${k}" aria-pressed="${f[0] === k}">${r} · ${c}</button>`; }).join('')}</div>
   <div class="alunos" id="lista">${lista.map(a => { const u = ultima(a), n = a.aulas.length, c = classeAtual(a), tr = treinoAtual(a);
@@ -1446,6 +1627,7 @@ function vAluno() {
     <button class="btn b-ink b-full" data-a="reavaliar">Nova avaliação deste aluno</button>
     ${al.whatsapp ? `<a class="btn b-ghost b-full" href="https://wa.me/55${esc(String(al.whatsapp).replace(/\D/g, ''))}" target="_blank" rel="noopener">Abrir conversa com o aluno</a>` : ''}
   </div>
+  ${gruposDoAluno(al).length ? `<div class="nvgr"><p class="small">Treina em:</p>${gruposDoAluno(al).map(g => `<button type="button" data-grupo="${esc(g.id)}"><b>${tipoDe(g)}</b>${esc(g.nome)}</button>`).join('')}</div>` : ''}
   ${treinoCard(al)}
   ${evolucaoHTML(al)}
   <div class="secth" style="margin-top:22px"><h2>Histórico</h2></div>
@@ -1943,6 +2125,16 @@ function bind() {
     if (a === 'home') return go('home');
     if (a === 'cor') { try { localStorage.setItem(COR_KEY, corAtual() === 'escuro' ? 'claro' : 'escuro'); } catch (e) { document.documentElement.dataset.cor = corAtual() === 'escuro' ? 'claro' : 'escuro'; } aplicarCor(); const y = window.scrollY; render(); window.scrollTo(0, y); return; }
     if (t.dataset.filtro) { S.filtro = t.dataset.filtro; return render(); }
+    if (t.dataset.aba) { S.aba = t.dataset.aba; return render(); }
+    if (t.dataset.grupo) { S.grupoVolta = S.view === 'tema' ? 'tema' : 'grupos'; S.grupoId = t.dataset.grupo; S.grupoAviso = ''; S.treinoErro = ''; S.aba = 'grupos'; return go('grupo'); }
+    if (a === 'ir-grupos') { S.aba = 'grupos'; return go('alunos'); }
+    if (a === 'novo-grupo') { S.ge = { id: '', nome: '', alunos: [], busca: '', erro: '' }; return go('grupoEdit'); }
+    if (a === 'editar-grupo') { const g = db.grupos.find(x => x.id === S.grupoId); S.ge = { id: g.id, nome: g.nome, alunos: membrosDe(g).map(x => x.id), busca: '', erro: '' }; return go('grupoEdit'); }
+    if (a === 'cancelar-grupo') { const id = S.ge && S.ge.id; S.ge = null; if (id) { S.grupoId = id; return go('grupo'); } S.aba = 'grupos'; return go('alunos'); }
+    if (a === 'salvar-grupo') return salvarGrupo();
+    if (a === 'excluir-grupo') return excluirGrupo();
+    if (a === 'treino-grupo' || a === 'retreino-grupo') return montarTreinoGrupo(a === 'retreino-grupo');
+    if (t.dataset.msgGrupo) { if (!BANCO) await carregarBanco(); return abrirMensagem(null, t.dataset.msgGrupo); }
     if (t.dataset.msg) { if (!BANCO) await carregarBanco(); return abrirMensagem(t.dataset.msg === 'geral' ? null : t.dataset.msg); }
     if (t.dataset.tema) { const k = +t.dataset.tema, n = temaDaSemana(db.ciclo); if (k === n) return;
       if (!n) return definirTema(k);
@@ -1976,6 +2168,10 @@ function bind() {
     if (t.dataset.f) { S.av[t.dataset.f] = t.value; return estado(); }
     if (t.dataset.gobs) { S.av.golpes[t.dataset.gobs].obs = t.value; return; }
     if (t.id === 'busca') { const q = t.value.trim().toLowerCase(); document.querySelectorAll('#lista .al').forEach(b => b.hidden = q && !b.dataset.nome.includes(q)); }
+    if (t.id === 'buscaG') { S.ge.busca = t.value; const q = t.value.trim().toLowerCase(); document.querySelectorAll('#listaG .nvck').forEach(l => l.hidden = q && !l.dataset.nome.includes(q)); }
+    if (t.dataset && t.dataset.gal !== undefined && S.ge) { const id = t.dataset.gal; S.ge.alunos = t.checked ? S.ge.alunos.concat(S.ge.alunos.includes(id) ? [] : [id]) : S.ge.alunos.filter(x => x !== id);
+      const c = $('#g-cont'); if (c) c.textContent = `${S.ge.alunos.length} ${S.ge.alunos.length === 1 ? 'selecionado' : 'selecionados'}`; if (S.ge.alunos.length >= 2) { S.ge.erro = ''; const e = $('#g-erro'); if (e) e.textContent = ''; } }
+    if (t.id === 'g-nome' && S.ge) S.ge.nome = t.value;
     if (t.id === 'buscaAv') { S.busca = t.value; const q = t.value.trim().toLowerCase(); let vis = 0;
       document.querySelectorAll('#listaAv .al').forEach(b => { b.hidden = q && !b.dataset.nome.includes(q); if (!b.hidden) vis++; });
       $('#novoRot').textContent = t.value.trim() ? `Aluno novo: ${t.value.trim()}` : 'Aluno novo';
